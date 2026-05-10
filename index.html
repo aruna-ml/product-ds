@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoorDash Round 1 Prep</title>
+<style>
+  :root[data-theme="dark"] {
+    --bg: #0f1419;
+    --bg-elev: #1a1f26;
+    --bg-elev-2: #232a33;
+    --border: #2d3640;
+    --text: #e6e9ec;
+    --text-dim: #9aa4ae;
+    --text-faint: #6b7480;
+    --accent: #ef5350;
+    --accent-soft: #5a2422;
+    --teal: #4db6ac;
+    --teal-soft: #1d3935;
+  }
+  :root[data-theme="light"] {
+    --bg: #faf7f2;
+    --bg-elev: #ffffff;
+    --bg-elev-2: #f1ede5;
+    --border: #d9d2c5;
+    --text: #1a1a1a;
+    --text-dim: #555;
+    --text-faint: #888;
+    --accent: #c83b32;
+    --accent-soft: #fde4e2;
+    --teal: #00796b;
+    --teal-soft: #d4ede9;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.65;
+    font-size: 17px;
+    transition: background 0.2s, color 0.2s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .brand-dot { width: 10px; height: 10px; background: var(--accent); border-radius: 2px; }
+  .brand-sub { color: var(--text-dim); font-weight: 400; font-size: 14px; }
+  .btn {
+    background: var(--bg-elev-2); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 6px;
+    font-size: 14px; cursor: pointer; font-family: inherit;
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 50px 24px 80px; flex: 1; }
+
+  h1 { font-size: 36px; margin: 0 0 10px; line-height: 1.15; }
+  .lead { color: var(--text-dim); font-size: 19px; margin: 0 0 36px; max-width: 60ch; }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px;
+    text-decoration: none; color: var(--text);
+    transition: all 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 12px; letter-spacing: 0.4px;
+    text-transform: uppercase; margin-bottom: 12px;
+    align-self: flex-start;
+  }
+  .card-tag-sql { background: var(--teal-soft); color: var(--teal); }
+  .card-tag-case { background: var(--accent-soft); color: var(--accent); }
+  .card h2 { font-size: 22px; margin: 0 0 8px; padding: 0; border: none; line-height: 1.25; }
+  .card p { color: var(--text-dim); font-size: 15px; margin: 0 0 16px; flex: 1; }
+  .card-meta { color: var(--text-faint); font-size: 13px; }
+
+  .study-plan {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px; margin-top: 36px;
+  }
+  .study-plan h2 { margin-top: 0; font-size: 20px; }
+  .study-plan ul { padding-left: 20px; margin: 8px 0; }
+  .study-plan li { margin: 6px 0; color: var(--text-dim); }
+  .study-plan li strong { color: var(--text); }
+
+  .quick {
+    background: var(--bg-elev-2); border-left: 3px solid var(--teal);
+    padding: 14px 18px; border-radius: 6px; margin: 24px 0;
+    color: var(--text-dim); font-size: 15px;
+  }
+  .quick strong { color: var(--teal); }
+
+  footer {
+    color: var(--text-faint); font-size: 13px; text-align: center;
+    padding: 20px; border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>DoorDash Round 1 Prep</span>
+    <span class="brand-sub">Consumer Growth · Lead DS</span>
+  </div>
+  <button class="btn" id="themeBtn" onclick="toggleTheme()">Light</button>
+</header>
+
+<div class="wrap">
+
+<h1>Round 1 prep, two parts.</h1>
+<p class="lead">A 30-minute SQL CodePair (4 questions, closed-book) and a 30-minute case study on the 3-sided marketplace. Each kit is self-contained, works offline, and looks fine on a phone or iPad.</p>
+
+<div class="cards">
+
+  <a class="card" href="sql-prep.html">
+    <span class="card-tag card-tag-sql">SQL · 30 min · 4 questions</span>
+    <h2>SQL Prep Kit →</h2>
+    <p>Concept refresher (windows, CTEs, date math, joins) + 15 DoorDash-flavored problems with hidden solutions, pattern annotations, and a timed mock set.</p>
+    <span class="card-meta">~30–40 minute read · drilling time scales with you</span>
+  </a>
+
+  <a class="card" href="case-prep.html">
+    <span class="card-tag card-tag-case">Case · 30 min · 1-on-1</span>
+    <h2>Case Study Kit →</h2>
+    <p>Logically-built 6-step framework with WHY annotations, DoorDash domain primer (3-sided marketplace, MAU tree, DashPass, switchback), and 5 fully-worked canonical cases.</p>
+    <span class="card-meta">~45 minute read · case reps add 25 min each</span>
+  </a>
+
+</div>
+
+<div class="quick">
+  <strong>Tip:</strong> on iPad, "Add to Home Screen" from Safari for either kit gives you a one-tap launcher. Theme preference is remembered per device.
+</div>
+
+<div class="study-plan">
+  <h2>Suggested 8-day, 20-hour study plan</h2>
+  <ul>
+    <li><strong>Weekend day 1 (4h):</strong> SQL — read intro &amp; concept refresher, work problems 1–8 untimed.</li>
+    <li><strong>Weekday block 1 (1.5h):</strong> Case — read framework + DD domain primer.</li>
+    <li><strong>Weekday block 2 (1.5h):</strong> Case 1 (DashPass) and Case 2 (LA RCA) — read, then re-rehearse aloud without looking.</li>
+    <li><strong>Weekday block 3 (1.5h):</strong> Case 3 (5%-off coupon) and skim DD engineering blog on switchback.</li>
+    <li><strong>Weekend day 2 (4h):</strong> SQL — work problems 9–15, then run timed mock set 1.</li>
+    <li><strong>Weekday block 4 (1.5h):</strong> Case 4 (grocery launch) and Case 5 (Phoenix) — read + re-rehearse.</li>
+    <li><strong>Weekday block 5 (1.5h):</strong> Re-do whichever 2 cases felt weakest, no notes, full 30-min run-through aloud.</li>
+    <li><strong>Weekend day 3 (4h):</strong> SQL timed mock set 2 (4 in 30, closed-book). Then re-read both cheat sheets. Light read of DD engineering blog.</li>
+    <li><strong>Day-of (light):</strong> Re-read the two cheat sheets only. Sleep early.</li>
+  </ul>
+</div>
+
+</div>
+
+<footer>Static · single-file kits · works offline · push to GitHub for sync</footer>
+
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    try { localStorage.setItem('dd-theme', t); } catch(e) {}
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+  try {
+    const saved = localStorage.getItem('dd-theme');
+    if (saved) applyTheme(saved);
+  } catch(e) {}
+</script>
+
+</body>
+</html>

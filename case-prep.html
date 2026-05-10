@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoorDash Case Study Prep — Round 1</title>
+<style>
+  :root[data-theme="dark"] {
+    --bg: #0f1419;
+    --bg-elev: #1a1f26;
+    --bg-elev-2: #232a33;
+    --border: #2d3640;
+    --text: #e6e9ec;
+    --text-dim: #9aa4ae;
+    --text-faint: #6b7480;
+    --accent: #ef5350;
+    --accent-soft: #5a2422;
+    --teal: #4db6ac;
+    --teal-soft: #1d3935;
+    --amber: #ffb74d;
+    --amber-soft: #3d2e15;
+    --purple: #b39ddb;
+    --purple-soft: #2b2440;
+    --code-bg: #0a0d11;
+  }
+  :root[data-theme="light"] {
+    --bg: #faf7f2;
+    --bg-elev: #ffffff;
+    --bg-elev-2: #f1ede5;
+    --border: #d9d2c5;
+    --text: #1a1a1a;
+    --text-dim: #555;
+    --text-faint: #888;
+    --accent: #c83b32;
+    --accent-soft: #fde4e2;
+    --teal: #00796b;
+    --teal-soft: #d4ede9;
+    --amber: #c47e1f;
+    --amber-soft: #fdf0d8;
+    --purple: #6a3eb5;
+    --purple-soft: #ece0fa;
+    --code-bg: #f5f1ea;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.65;
+    font-size: 17px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(8px);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+  .brand-dot { width: 10px; height: 10px; background: var(--accent); border-radius: 2px; }
+  .brand-sub { color: var(--text-dim); font-weight: 400; font-size: 14px; }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    background: var(--bg-elev-2); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 6px;
+    font-size: 14px; cursor: pointer; font-family: inherit;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px 80px;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 20px 16px 60px; }
+    .toc { position: static !important; max-height: none !important; }
+  }
+
+  .toc {
+    position: sticky; top: 80px;
+    max-height: calc(100vh - 100px); overflow-y: auto;
+    font-size: 14px;
+    padding-right: 8px;
+  }
+  .toc h3 { color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; font-size: 11px; margin: 0 0 8px; }
+  .toc ul { list-style: none; padding: 0; margin: 0 0 18px; }
+  .toc a {
+    color: var(--text-dim); text-decoration: none;
+    display: block; padding: 5px 10px; border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .toc a:hover { color: var(--text); background: var(--bg-elev-2); }
+  .toc a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+  .toc .toc-sub { padding-left: 14px; font-size: 13px; }
+
+  main { min-width: 0; }
+  h1 { font-size: 32px; margin: 0 0 8px; line-height: 1.2; }
+  h2 { font-size: 24px; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  h3 { font-size: 19px; margin: 28px 0 10px; color: var(--text); }
+  h4 { font-size: 16px; margin: 20px 0 6px; color: var(--accent); }
+  p { margin: 12px 0; }
+  .lead { color: var(--text-dim); font-size: 18px; max-width: 70ch; }
+
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 10px; letter-spacing: 0.4px;
+    text-transform: uppercase; margin-right: 6px;
+  }
+  .pill-meas { background: var(--teal-soft); color: var(--teal); }
+  .pill-rca { background: var(--accent-soft); color: var(--accent); }
+  .pill-exp { background: var(--purple-soft); color: var(--purple); }
+  .pill-launch { background: var(--amber-soft); color: var(--amber); }
+
+  .callout {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 6px; margin: 18px 0;
+  }
+  .callout-teal { border-left-color: var(--teal); }
+  .callout-amber { border-left-color: var(--amber); }
+  .callout-purple { border-left-color: var(--purple); }
+  .callout-title { font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+  .callout-teal .callout-title { color: var(--teal); }
+  .callout-amber .callout-title { color: var(--amber); }
+  .callout-purple .callout-title { color: var(--purple); }
+  .callout .callout-title { color: var(--accent); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout p:first-of-type { margin-top: 0; }
+
+  .why {
+    background: var(--teal-soft); border-left: 3px solid var(--teal);
+    padding: 12px 16px; border-radius: 4px; margin: 12px 0;
+    font-size: 15px;
+  }
+  .why-title { color: var(--teal); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  .pitfall {
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    padding: 12px 16px; border-radius: 4px; margin: 12px 0;
+    font-size: 15px;
+  }
+  .pitfall-title { color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  .signal {
+    background: var(--purple-soft); border-left: 3px solid var(--purple);
+    padding: 12px 16px; border-radius: 4px; margin: 12px 0;
+    font-size: 15px;
+  }
+  .signal-title { color: var(--purple); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  .step {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px 24px; margin: 18px 0;
+  }
+  .step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: white;
+    font-size: 15px; font-weight: 600; flex-shrink: 0;
+  }
+  .step-title { font-size: 19px; font-weight: 600; margin: 0; }
+  .step-tag { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+
+  .case {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 8px; padding: 24px 28px; margin: 24px 0;
+  }
+  .case-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .case-num { font-size: 14px; color: var(--text-dim); font-weight: 600; }
+  .case-title { font-size: 22px; font-weight: 600; margin: 0; }
+  .case-prompt {
+    background: var(--bg-elev-2); padding: 14px 18px;
+    border-radius: 6px; font-style: italic;
+    border-left: 3px solid var(--text-dim);
+    margin: 12px 0 20px;
+  }
+  .case-step {
+    margin: 24px 0; padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .case-step-title {
+    font-size: 16px; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin: 0 0 10px;
+  }
+
+  .dialogue {
+    background: var(--bg-elev-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px 16px; margin: 10px 0;
+    font-size: 15px;
+  }
+  .dialogue-speaker { font-weight: 600; color: var(--text-dim); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .dialogue-you { border-left: 3px solid var(--teal); }
+  .dialogue-them { border-left: 3px solid var(--amber); }
+  .dialogue-you .dialogue-speaker { color: var(--teal); }
+  .dialogue-them .dialogue-speaker { color: var(--amber); }
+
+  details {
+    background: var(--bg-elev-2); border: 1px solid var(--border);
+    border-radius: 6px; margin: 12px 0;
+    overflow: hidden;
+  }
+  summary {
+    padding: 12px 16px; cursor: pointer; font-weight: 600;
+    font-size: 14px; color: var(--text-dim);
+    user-select: none; list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "▸"; font-size: 12px; transition: transform 0.2s; }
+  details[open] summary::after { transform: rotate(90deg); }
+  details[open] summary { color: var(--accent); border-bottom: 1px solid var(--border); }
+  .details-body { padding: 16px 18px; }
+
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+
+  table {
+    border-collapse: collapse; width: 100%;
+    font-size: 14px; margin: 12px 0;
+    background: var(--bg-elev);
+  }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--bg-elev-2); font-weight: 600; color: var(--text-dim); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  pre, code { font-family: "SF Mono", Menlo, Consolas, monospace; }
+  code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 14px 16px; border-radius: 6px;
+    overflow-x: auto; font-size: 14px; line-height: 1.55;
+    margin: 12px 0;
+  }
+  pre code { background: none; padding: 0; }
+
+  .tree {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 16px 20px; border-radius: 6px; font-family: "SF Mono", Menlo, monospace;
+    font-size: 14px; line-height: 1.7; margin: 14px 0;
+    white-space: pre; overflow-x: auto;
+  }
+
+  .actions { display: flex; gap: 10px; margin: 16px 0; flex-wrap: wrap; }
+  .footer { color: var(--text-faint); font-size: 13px; text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+  @media print {
+    header, .toc, .actions { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    details { page-break-inside: avoid; }
+    details[open] summary { border-bottom: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>DoorDash Case Prep</span>
+    <span class="brand-sub">Round 1 · 30-min Case Study</span>
+  </div>
+  <div class="controls">
+    <button class="btn" onclick="toggleAll(true)">Expand all</button>
+    <button class="btn" onclick="toggleAll(false)">Collapse all</button>
+    <button class="btn" id="themeBtn" onclick="toggleTheme()">Light</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="toc">
+  <h3>Foundations</h3>
+  <ul>
+    <li><a href="#intro">How to think about this round</a></li>
+    <li><a href="#trap">The analytical trap</a></li>
+  </ul>
+  <h3>The framework</h3>
+  <ul>
+    <li><a href="#framework-overview">Overview &amp; logic</a></li>
+    <li><a href="#step-1">1. Clarify</a></li>
+    <li><a href="#step-2">2. Structure</a></li>
+    <li><a href="#step-3">3. Metric &amp; decompose</a></li>
+    <li><a href="#step-4">4. Hypothesize (3 sides)</a></li>
+    <li><a href="#step-5">5. Data &amp; analysis</a></li>
+    <li><a href="#step-6">6. Recommend &amp; tradeoffs</a></li>
+  </ul>
+  <h3>DoorDash domain</h3>
+  <ul>
+    <li><a href="#marketplace">3-sided marketplace</a></li>
+    <li><a href="#mau-tree">Consumer growth metric tree</a></li>
+    <li><a href="#dashpass">DashPass economics</a></li>
+    <li><a href="#switchback">Switchback experiments</a></li>
+    <li><a href="#metric-bank">Metric bank by side</a></li>
+  </ul>
+  <h3>Cases (5)</h3>
+  <ul>
+    <li><a href="#case-1">1. Measure DashPass success</a></li>
+    <li><a href="#case-2">2. LA: drop in deliveries (RCA)</a></li>
+    <li><a href="#case-3">3. 5%-off coupon test design</a></li>
+    <li><a href="#case-4">4. Grocery launch: is it working?</a></li>
+    <li><a href="#case-5">5. Dasher shortage in Phoenix</a></li>
+  </ul>
+  <h3>Endgame</h3>
+  <ul>
+    <li><a href="#cheatsheet">Day-of cheat sheet</a></li>
+  </ul>
+</aside>
+
+<main>
+
+<section id="intro">
+  <h1>DoorDash Case Study Prep</h1>
+  <p class="lead">A 30-minute structured conversation about a vague marketplace problem. The interviewer is grading your <em>thinking</em>, not your conclusions. This kit gives you a logically-built framework, the DoorDash domain knowledge to apply it credibly, and five canonical cases worked end-to-end.</p>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">How this kit is built</div>
+    <p>Every step of the framework is annotated with <strong>"Why this step is necessary and how it connects to the top level."</strong> The framework isn't a checklist — it's a logical pipeline where each step is needed because the next one would fail without it. If you understand <em>why</em> the steps exist, you'll never have to memorize them.</p>
+  </div>
+</section>
+
+<section id="trap">
+  <h2>The analytical trap (read this first)</h2>
+
+  <p>You're an ML / optimization engineer. The trap for someone with your background in this round is to <em>solve the problem too quickly and too technically</em>. The interviewer asks "DoorDash launched DashPass — how would you measure success?" and your brain races to a propensity-matched comparison or a regression discontinuity. <strong>Don't.</strong></p>
+
+  <p>This round is graded on four things, and three of them are not technical:</p>
+
+  <table>
+    <thead><tr><th>Dimension</th><th>What "good" looks like</th><th>What "bad" looks like</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Business intuition</strong></td><td>You connect every metric back to "does this make DoorDash money / make users happier"</td><td>You optimize an abstract metric without asking why</td></tr>
+      <tr><td><strong>Structured thinking</strong></td><td>You announce a structure before diving in. The interviewer can <em>predict</em> what you'll talk about next</td><td>You free-associate; topics fly past without context</td></tr>
+      <tr><td><strong>Depth of solution</strong></td><td>You go from broad (metric tree) to specific (one branch with a real test design) without losing the thread</td><td>You stay shallow everywhere, or get stuck in one narrow rabbit hole</td></tr>
+      <tr><td><strong>Communication / clarity</strong></td><td>You signpost ("I'll cover three hypotheses"; "moving to step 2"); pause for input; ask for buy-in</td><td>You monologue; you don't check whether they're following</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">The single most useful sentence to learn</div>
+    <p>"Before I dive in, let me ask a few clarifying questions, then I'll lay out my approach so we can decide what to focus on." Saying that buys you 90 seconds to think, signals structure, and lets the interviewer redirect if they want to. It's gold.</p>
+  </div>
+</section>
+
+<!-- ============================ FRAMEWORK ============================ -->
+
+<section id="framework-overview">
+  <h2>The framework, built logically</h2>
+
+  <p>Most case interview frameworks are presented as flat lists. That's hard to remember and easy to mechanically apply without thinking. The version below is a <strong>chain</strong> — each step exists because the next step would fail without it.</p>
+
+  <div class="tree">Top-level case
+   │
+   ▼
+[1] Clarify        ──→ ensures you solve the *right* problem
+   │                   (without this, every later step is at risk)
+   ▼
+[2] Structure      ──→ a public commitment to *how* you'll attack it
+   │                   (without this, you lose the thread; interviewer can't follow)
+   ▼
+[3] Metric tree    ──→ defines what "success" actually decomposes into
+   │                   (without this, you can't separate what matters from what doesn't)
+   ▼
+[4] Hypotheses     ──→ candidate explanations / drivers (per side of marketplace)
+   │                   (without this, "data needed" is unmotivated fishing)
+   ▼
+[5] Data &amp; analysis ─→ concrete test you'd run for each hypothesis
+   │                   (without this, hypotheses are armchair speculation)
+   ▼
+[6] Recommend +    ──→ what would you actually do, and what could go wrong
+    tradeoffs         (without this, you have insight but no business impact)</div>
+
+  <p>The flow is: <strong>What's the question really asking? → How will I attack it? → What does success look like? → Why might it be / not be successful? → How would I prove it? → What should we do about it?</strong> Each step makes the next one possible.</p>
+
+  <div class="callout callout-amber">
+    <div class="callout-title">In a 30-minute case</div>
+    <p>You won't go deep on all six. A typical strong walkthrough spends ~3 min on steps 1–2, ~5 min on step 3, ~7 min on step 4, ~10 min on step 5 (the meat), and ~3 min on step 6. The interviewer will steer — they may say "skip metrics, dive straight into hypotheses." Follow their lead, but always know where you are in the pipeline.</p>
+  </div>
+</section>
+
+<!-- STEP 1 -->
+<div class="step" id="step-1">
+  <div class="step-header">
+    <span class="step-num">1</span>
+    <h3 class="step-title">Clarify</h3>
+    <span class="step-tag">~2 minutes</span>
+  </div>
+
+  <div class="why">
+    <div class="why-title">Why this step exists</div>
+    Vague prompts have multiple valid interpretations. "Measure DashPass success" could mean: (a) is the product good for users? (b) is it profitable? (c) is it cannibalizing à-la-carte orders? Each requires a different analysis. If you skip clarification you'll spend 25 minutes answering the wrong question. <strong>The interviewer is also <em>watching</em> for clarifying questions — it's a graded behavior, not just a courtesy.</strong>
+  </div>
+
+  <h4>What to clarify (in order of importance)</h4>
+  <ol>
+    <li><strong>Goal of the analysis.</strong> "Are we trying to evaluate launch success, decide whether to expand, or diagnose a problem?" Pins down what "good" means.</li>
+    <li><strong>Time horizon.</strong> "Are we looking at short-term acquisition or long-term retention?" Different metrics dominate at different horizons.</li>
+    <li><strong>Scope &amp; population.</strong> "All users or just new ones? US only? Specific markets?"</li>
+    <li><strong>Data availability.</strong> "Can I assume we have order-level, user-level, and event-level data?" Almost always yes — the interviewer wants to confirm you're thinking about it.</li>
+    <li><strong>Stakeholder.</strong> Optional, but powerful: "Is this for the Growth team's quarterly review, or for an exec deciding whether to fund expansion?" Different audiences want different framings.</li>
+  </ol>
+
+  <div class="signal">
+    <div class="signal-title">What good sounds like</div>
+    "Before I dive in, a couple of clarifying questions. First, when we say 'measure DashPass success' — is the audience evaluating product-market fit for the existing program, or deciding whether to expand DashPass to new geographies or verticals? Second, what time horizon — short-term (acquisition lift) or long-term (retention and LTV)? Those would lead me down different paths." <em>(Pause for answer.)</em>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-title">Pitfall</div>
+    <strong>Don't ask 6 questions in a row.</strong> Ask the 2–3 that genuinely change your approach, then proceed. If the interviewer waves the rest off ("assume you can pick"), make assumptions out loud and move on. Stating an assumption clearly is almost as good as asking.
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step-2">
+  <div class="step-header">
+    <span class="step-num">2</span>
+    <h3 class="step-title">Structure</h3>
+    <span class="step-tag">~1 minute</span>
+  </div>
+
+  <div class="why">
+    <div class="why-title">Why this step exists</div>
+    The interviewer needs to follow you in real time. If you announce a structure before diving in, they have a mental scaffold to hang your points on, and they can redirect early if they want a different focus. Without an announced structure, every minute of your monologue feels like it might go off-piste, and the interviewer's patience drains. <strong>This is the single highest-ROI 60 seconds in the round.</strong>
+  </div>
+
+  <h4>How to do it</h4>
+  <p>State the 3–5 things you plan to cover, in order. Default outline (rephrase to fit the prompt):</p>
+
+  <ol>
+    <li>"First I'll define what success means here and break that into a metric tree."</li>
+    <li>"Then I'll generate hypotheses across consumers, dashers, and merchants."</li>
+    <li>"For the most promising hypothesis, I'll describe the data I'd pull and the analysis."</li>
+    <li>"Finally I'll close on a recommendation and the tradeoffs."</li>
+  </ol>
+
+  <p>Then ask: "Does that structure work, or would you like me to focus on a particular part?" — this is a permission-grab that lets them prioritize, and it almost always earns goodwill.</p>
+
+  <div class="pitfall">
+    <div class="pitfall-title">Pitfall</div>
+    Don't recite a generic 5-step framework word for word. Tailor it to the prompt. For an RCA case, structure is "I'll define the metric, isolate the segment with the drop, generate hypotheses, prioritize them by likelihood, and propose a remediation." For an experiment design case, it's totally different.
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step-3">
+  <div class="step-header">
+    <span class="step-num">3</span>
+    <h3 class="step-title">Metric definition &amp; decomposition</h3>
+    <span class="step-tag">~5 minutes</span>
+  </div>
+
+  <div class="why">
+    <div class="why-title">Why this step exists</div>
+    Two reasons. <strong>(a) Without a defined metric, you cannot have hypotheses.</strong> "Why is DashPass underperforming?" is meaningless until you've said what "performing" means. <strong>(b) Decomposition is where you demonstrate MECE thinking</strong> — the ability to break a vague concept into mutually exclusive, collectively exhaustive parts. This is the structured-thinking signal the interviewer is most explicitly looking for.
+  </div>
+
+  <h4>Three flavors of decomposition</h4>
+
+  <p><strong>(a) Metric tree.</strong> Take the top-level metric and decompose it multiplicatively or additively until you hit something measurable. Example for "DashPass revenue":</p>
+
+  <div class="tree">DashPass revenue
+  = (subscription fee × subscribers)
+  + (incremental order GMV from members − non-member counterfactual) × take rate
+  − (cost of "free delivery" benefit redeemed)
+
+Subscribers
+  = new subscribers - cancellations
+  = (free trial starts × trial → paid conversion) − cancellations
+  = (eligible users × trial offer rate × trial conversion) − cancellations</div>
+
+  <p><strong>(b) Funnel.</strong> When the question is about acquisition or activation, decompose by stages: aware → install → first order → activated → retained. Each stage has its own conversion rate, and a drop is in <em>one</em> of them.</p>
+
+  <p><strong>(c) Population segments.</strong> When the question is about a metric change, slice by user segment (new vs returning, dashpass vs not, geography, platform). The drop is usually concentrated in one segment.</p>
+
+  <div class="signal">
+    <div class="signal-title">What good sounds like</div>
+    "Let me define what 'DashPass success' means. The most direct lens is contribution to the company P&amp;L, which I'd decompose as: incremental revenue (subscription fees + incremental order revenue from increased frequency) minus incremental cost (the free-delivery benefit DoorDash absorbs, plus dasher payouts on those orders). But for a Growth team, the more relevant proxy is probably retention impact — DashPass members order more often and churn less. So I'd track three primary metrics: (1) net subscriber growth, (2) DashPass member order frequency vs a matched non-member cohort, and (3) DashPass member 12-month retention. Sound right?"
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-title">Pitfall</div>
+    Don't define 17 metrics. Pick 2–4 that materially differ from each other and explain why. Quality over quantity here. And always relate them to a business outcome — "I'd track X <em>because</em> it tells us whether [business goal]."
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step-4">
+  <div class="step-header">
+    <span class="step-num">4</span>
+    <h3 class="step-title">Hypotheses across the 3-sided marketplace</h3>
+    <span class="step-tag">~7 minutes</span>
+  </div>
+
+  <div class="why">
+    <div class="why-title">Why this step exists</div>
+    A hypothesis is a candidate <em>explanation</em> or <em>driver</em>. Without hypotheses, the "data &amp; analysis" step has no direction — you'd just be pulling random charts. Hypotheses give you a falsifiable set of stories to test. <strong>Generating multiple hypotheses across all three sides of the marketplace is the single most DoorDash-specific signal the interviewer wants to see.</strong>
+  </div>
+
+  <h4>The 3-sided checklist</h4>
+  <p>For any case, ask: how could this be driven by something on each side?</p>
+
+  <table>
+    <thead><tr><th>Side</th><th>Typical hypotheses</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Consumer</strong></td><td>Demand drop, segment shift, price sensitivity, bad UX, competitor (UE, Grubhub), seasonality, cohort effect (low-quality acquisition)</td></tr>
+      <tr><td><strong>Dasher</strong></td><td>Supply shortage, batching changes, payout structure, dasher attrition, geography misalignment with demand, peak-time gaps</td></tr>
+      <tr><td><strong>Merchant</strong></td><td>Selection (fewer / lower-quality merchants), prep time issues, menu changes, store closures, commission disputes, merchant churn</td></tr>
+      <tr><td><strong>Platform</strong></td><td>Algorithm change (matching, ETA, search ranking), bug, pricing change, app version, payment provider issue</td></tr>
+      <tr><td><strong>External</strong></td><td>Weather, holidays, local events (festival, sports), economic conditions, regulation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="signal">
+    <div class="signal-title">What good sounds like</div>
+    "Let me lay out hypotheses across the marketplace. On the consumer side: maybe demand has shifted away from delivery toward dine-in as restaurants reopened. On the dasher side: a payout-structure change three weeks ago could have reduced supply, lengthening ETAs, hurting completion. On the merchant side: a few high-volume merchants might have churned or had a kitchen issue. On the platform side: a recent dispatch-algorithm change. And externally: weather or a holiday shift. I'd <em>prioritize</em> these by ranking them by how much of the metric drop they could plausibly explain — I'd start with the largest segments and the most recent platform changes."
+  </div>
+
+  <div class="callout callout-amber">
+    <div class="callout-title">Always rank, don't just enumerate</div>
+    <p>Listing 8 hypotheses is fine. But you must then say "I'd prioritize the top 2 because…" Otherwise it looks like you're brainstorming, not <em>analyzing</em>. Prioritize by: magnitude (could it explain the whole drop?), recency (was there a change in the relevant timeframe?), and ease of testing (is the data there?).</p>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="step-5">
+  <div class="step-header">
+    <span class="step-num">5</span>
+    <h3 class="step-title">Data needed &amp; analysis</h3>
+    <span class="step-tag">~10 minutes</span>
+  </div>
+
+  <div class="why">
+    <div class="why-title">Why this step exists</div>
+    This is where you prove you can actually <em>do</em> the job. Hypotheses are cheap; defending one with a concrete analytical plan separates a senior IC from someone who only thinks in slides. <strong>This is the technical-credibility step</strong> — and given your background, where you can shine the most. The trick is to stay applied and operational, not theoretical.
+  </div>
+
+  <h4>The structure of a good analytical plan</h4>
+  <ol>
+    <li><strong>Data you'd pull.</strong> Be concrete: tables, fields, time range, granularity. ("Order-level data from <code>orders</code>: order_id, consumer_id, merchant_id, dasher_id, placed_at, delivered_at, status. Plus market and dasher-availability data from <code>regions</code> and <code>shifts</code>. Window: 8 weeks pre and post the suspected change.")</li>
+    <li><strong>Slice / segment.</strong> "I'd segment by [the dimension most relevant to the hypothesis]." For a metric drop: by region, by user cohort, by platform, by time-of-day.</li>
+    <li><strong>Method.</strong> Pick the right tool for the question:
+      <ul>
+        <li><strong>Did X cause Y?</strong> → A/B test (or quasi-experiment if random assignment isn't possible).</li>
+        <li><strong>What predicts Y?</strong> → regression / classification with feature importance.</li>
+        <li><strong>Where is Y concentrated?</strong> → cuts and segmentation, possibly a decision tree to find leaves.</li>
+        <li><strong>Did Y change after a known event?</strong> → diff-in-diff, event study, or interrupted time series.</li>
+      </ul>
+    </li>
+    <li><strong>Validation / sanity checks.</strong> What would falsify your conclusion? "If region X shows the drop but region Y (where the change wasn't deployed) also shows it, the change isn't the cause."</li>
+  </ol>
+
+  <h4>For experiment-design questions specifically</h4>
+  <p>The structure tightens up:</p>
+  <ol>
+    <li><strong>Hypothesis &amp; primary metric.</strong> "Does a 5% off coupon increase 30-day retention? Primary metric: 30-day repeat order rate per treated user."</li>
+    <li><strong>Unit of randomization.</strong> Critical at DoorDash because of network effects (see <a href="#switchback">switchback section</a>).</li>
+    <li><strong>Sample size / power.</strong> Effect size you care about → sample size needed for 80% power at α=0.05.</li>
+    <li><strong>Guardrails.</strong> What metrics must <em>not</em> drop while we measure the lift on the primary? (Order completion, dasher utilization, gross margin.)</li>
+    <li><strong>Duration &amp; novelty effects.</strong> Run long enough to see retention; not so long that learning effects bias the result.</li>
+    <li><strong>Decision rule.</strong> What threshold of statistical and practical significance triggers a launch?</li>
+  </ol>
+
+  <div class="signal">
+    <div class="signal-title">What good sounds like</div>
+    "To test the supply-side hypothesis, I'd pull dasher-shift data for the affected market over the last 8 weeks and compare dasher hours, completion rate, and earnings before and after the suspected change, using a control market with similar demographics and demand patterns as a counterfactual. The diff-in-diff lets me net out market-wide trends. Sanity check: if the control market also shows a completion drop, my hypothesis is wrong and I need to look elsewhere."
+  </div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" id="step-6">
+  <div class="step-header">
+    <span class="step-num">6</span>
+    <h3 class="step-title">Recommendation &amp; tradeoffs</h3>
+    <span class="step-tag">~3 minutes</span>
+  </div>
+
+  <div class="why">
+    <div class="why-title">Why this step exists</div>
+    The job description for a Lead DS at DoorDash is explicitly about <em>influencing strategy</em>. A finding that doesn't translate into a recommendation is half a job. And every recommendation in a marketplace has tradeoffs — cannibalization (DashPass might shift à-la-carte orders into "free" delivery), network effects (a coupon that drives demand may starve supply for non-treated users), and gross-margin pressure. <strong>Naming the tradeoffs explicitly is the highest-leverage signal of business sophistication you can give in 30 minutes.</strong>
+  </div>
+
+  <h4>Template</h4>
+  <p>"Based on the analysis, I'd recommend <em>[action]</em>. The expected business impact is <em>[X]</em>. The tradeoffs / risks are: <em>[1, 2, 3]</em>. To mitigate, I'd suggest <em>[guardrails / phased rollout]</em>."</p>
+
+  <h4>The DoorDash tradeoff vocabulary you should drop into answers</h4>
+  <ul>
+    <li><strong>Cannibalization.</strong> A new product steals from an existing one. DashPass cannibalizes per-order delivery fees on members. New verticals cannibalize restaurant orders.</li>
+    <li><strong>Network effects.</strong> Treatment on one user affects another. A coupon that boosts demand can starve supply, making delivery slower for control-group users.</li>
+    <li><strong>Cross-side externalities.</strong> An action helping consumers may hurt dashers or merchants — and vice versa. The marketplace only works when all three sides are healthy.</li>
+    <li><strong>Selection bias.</strong> DashPass members chose to subscribe; comparing them to non-members overstates the causal effect.</li>
+    <li><strong>Novelty / Hawthorne effects.</strong> Initial uplift fades as users get used to the change.</li>
+    <li><strong>LTV / CAC tension.</strong> A program that improves retention (higher LTV) may have such high acquisition cost that net unit economics are worse.</li>
+  </ul>
+</div>
+
+<!-- ============================ DOMAIN ============================ -->
+
+<section id="marketplace">
+  <h2>The 3-sided marketplace, fast</h2>
+
+  <p>DoorDash connects three sides — and they're not symmetric. The dynamics:</p>
+
+  <table>
+    <thead><tr><th>Side</th><th>What they want</th><th>What "health" looks like</th><th>What hurts them</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Consumers</strong></td>
+        <td>Cheap, fast, reliable food from places they like</td>
+        <td>Order frequency, retention, NPS, low cancel/late rate</td>
+        <td>High delivery fees, ETAs, late/wrong orders, low selection</td>
+      </tr>
+      <tr>
+        <td><strong>Merchants</strong></td>
+        <td>Incremental orders without losing in-store customers; reasonable commission</td>
+        <td>GMV growth, low refund rate, high order acceptance, repeat customers</td>
+        <td>High commission, unprepared dashers, customer disputes, kitchen overload</td>
+      </tr>
+      <tr>
+        <td><strong>Dashers</strong></td>
+        <td>Steady earnings per active hour; flexible schedule; low downtime</td>
+        <td>Earnings/hour, active hours, retention, low complaint rate</td>
+        <td>Low pay, long downtime between offers, bad routes, customer rudeness</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Why "3-sided" matters in the case</h3>
+  <p>Because every action touches all three. Examples:</p>
+  <ul>
+    <li><strong>"Lower the consumer delivery fee"</strong> → consumers happy, but dashers earn less per delivery (if not subsidized) → dasher attrition → supply shortage → ETAs grow → consumers unhappy.</li>
+    <li><strong>"Auto-batch two orders to the same dasher"</strong> → dasher earnings/hour up, but customer waits longer → consumer dissatisfaction → repeat-rate drops → merchant GMV down.</li>
+    <li><strong>"Onboard 10,000 new merchants in a city"</strong> → consumer selection up, but per-merchant order volume drops → merchant LTV worse → merchant churn up.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="callout-title">Drop this in any case</div>
+    <p>"Before I commit to a recommendation, let me check what this does to the other two sides of the marketplace." This sentence, used 1–2 times, is worth more than 5 minutes of clever analysis.</p>
+  </div>
+</section>
+
+<section id="mau-tree">
+  <h2>The Consumer Growth metric tree (MAU is the north star)</h2>
+
+  <p>The job description names <strong>Monthly Active Users</strong> as the team's north star. Knowing how MAU decomposes is table-stakes for the case.</p>
+
+  <div class="tree">MAU (this month)
+  = New users     (first time ordering this month)
+  + Retained      (also ordered last month)
+  + Resurrected   (ordered before but not last month, ordered this month)
+  − Churned*      (*not subtracted from MAU directly, but tracked separately)
+
+Each branch has its own diagnostic:
+  ─ New        → top-funnel marketing, referral, signup→first-order conversion
+  ─ Retained   → frequency, satisfaction, dashpass penetration
+  ─ Resurrected → win-back campaigns, lapsed-user re-engagement
+  ─ Churned    → cancellation drivers, last-touch issues
+
+A drop in MAU is in *one* of these branches.
+A growth strategy targets one or more deliberately.</div>
+
+  <p>For any growth-flavored case, this tree is your friend. Whether the prompt is "grow MAU 20%" or "MAU dropped last month," your first move is to identify which branch.</p>
+
+  <h3>Adjacent consumer metrics</h3>
+  <ul>
+    <li><strong>Order frequency</strong> (orders per active user per month) — the engagement axis.</li>
+    <li><strong>Retention curves</strong> (% of cohort still active in month N) — the durability axis.</li>
+    <li><strong>LTV</strong> (lifetime gross profit per user) — the economic axis.</li>
+    <li><strong>CAC</strong> (cost per acquired user) — the acquisition-economics axis.</li>
+    <li><strong>Conversion rate at each funnel stage</strong> — install → signup → first order → activated → retained.</li>
+  </ul>
+</section>
+
+<section id="dashpass">
+  <h2>DashPass economics, in 3 minutes</h2>
+
+  <p>DashPass is DoorDash's monthly subscription (~$9.99/mo, also bundled with Chase / Mastercard / certain corporate accounts). Members get $0 delivery fees and reduced service fees on eligible orders. As of recent disclosures, 22M+ subscribers globally.</p>
+
+  <h3>Why DoorDash invests in DashPass</h3>
+  <ul>
+    <li><strong>Frequency lift.</strong> Members order more often than non-members (variously reported as 2–4× depending on cohort). Lower marginal cost per order pushes orders past the consumer's willingness-to-pay threshold.</li>
+    <li><strong>Retention.</strong> Members churn less. The subscription is a commitment device; users feel they should "get value" from it.</li>
+    <li><strong>Revenue predictability.</strong> Subscription fees are recurring and forecastable; à-la-carte delivery fees are demand-driven.</li>
+    <li><strong>Defensive moat.</strong> Once a user is a DashPass subscriber, they're less likely to use Uber Eats / Grubhub for marginal orders.</li>
+  </ul>
+
+  <h3>The economic question that's never fully resolved</h3>
+  <p><strong>Are DashPass members <em>incremental</em> orders or <em>cannibalized</em> ones?</strong> If a user would have ordered 10 times anyway and now orders 14 times because of the membership, the 4 extra orders are incremental — but DD also lost the per-order delivery fee on the original 10. The net P&amp;L depends on the ratio. This is the canonical <em>tradeoff</em> to surface in any DashPass case.</p>
+
+  <div class="callout callout-purple">
+    <div class="callout-title">Causal note</div>
+    <p>You cannot measure DashPass impact by comparing members vs non-members directly — selection bias guarantees members are heavier users. Methods that work: (1) within-user pre-vs-post around a sub-start, (2) propensity-matched comparison, (3) randomized free-trial offer (true experiment).</p>
+  </div>
+</section>
+
+<section id="switchback">
+  <h2>Switchback experiments — DoorDash's signature technique</h2>
+
+  <p>If a case touches experiment design, you should know this exists. Even mentioning it without going deep is a strong signal you've done your reading.</p>
+
+  <h3>The problem</h3>
+  <p>Standard A/B testing randomizes <em>users</em> to treatment or control and assumes their outcomes are independent. In a marketplace, that's wrong. If treatment users get a faster dispatch algorithm, they may consume the same dashers control users were waiting on — control's experience degrades, treatment's improves, and the measured "lift" is contaminated by the spillover. This is <strong>interference</strong> or a <strong>SUTVA violation</strong>.</p>
+
+  <h3>The fix</h3>
+  <p>Randomize <em>region × time-window</em> instead of users. For example, divide a city's day into 30-minute slots and randomly assign each slot to treatment or control. During a treatment slot, all dispatches in that region use the new algorithm. During a control slot, the old one. Because the entire local supply pool is on one regime at a time, there's no within-slot spillover.</p>
+
+  <div class="tree">User-level A/B in a marketplace:
+   user_A (treatment) ──competes for──┐
+                                       ├── same dasher pool ── interference!
+   user_B (control)   ──competes for──┘
+
+Switchback (region × time):
+   slot 1 (treatment): everyone in region gets new algo
+   slot 2 (control):   everyone in region gets old algo
+   slot 3 (treatment): ...
+   ─ all users in a slot share one regime → no within-slot interference</div>
+
+  <h3>Tradeoffs of switchback</h3>
+  <ul>
+    <li><strong>Lower power.</strong> Unit of analysis is now slot, not user. Far fewer units → bigger required effect or longer test.</li>
+    <li><strong>Time-correlated noise.</strong> Two adjacent slots aren't fully independent (lunch rush carries over).</li>
+    <li><strong>Learning effects.</strong> If treatment slot teaches dashers new behaviors that persist into control slots, the control is contaminated.</li>
+  </ul>
+
+  <p>References: DoorDash Engineering Blog has explicit posts on switchback, network-effect mitigation, and variance-reduction techniques (CUPED, etc.). Worth skimming one.</p>
+</section>
+
+<section id="metric-bank">
+  <h2>Metric bank — drop these in by side</h2>
+
+  <table>
+    <thead><tr><th>Side</th><th>Metric</th><th>What it tells you</th></tr></thead>
+    <tbody>
+      <tr><td>Consumer</td><td>MAU / WAU / DAU</td><td>Active base size, the north star for Growth</td></tr>
+      <tr><td>Consumer</td><td>Orders per active user / month</td><td>Engagement</td></tr>
+      <tr><td>Consumer</td><td>Cohort retention curve (M1, M3, M12)</td><td>Durability of acquired users</td></tr>
+      <tr><td>Consumer</td><td>Repeat-order rate within 7 / 30 days</td><td>Activation strength</td></tr>
+      <tr><td>Consumer</td><td>DashPass penetration (% of MAU)</td><td>Subscription program health</td></tr>
+      <tr><td>Consumer</td><td>NPS / CSAT / refund rate</td><td>Satisfaction</td></tr>
+      <tr><td>Consumer</td><td>CAC by channel</td><td>Acquisition efficiency</td></tr>
+      <tr><td>Consumer</td><td>LTV / 12-month gross profit</td><td>Long-term value</td></tr>
+      <tr><td>Dasher</td><td>Active dashers / weekly active dashers</td><td>Supply pool size</td></tr>
+      <tr><td>Dasher</td><td>Earnings per active hour</td><td>Supply-side compensation health</td></tr>
+      <tr><td>Dasher</td><td>Acceptance rate / completion rate</td><td>Supply reliability</td></tr>
+      <tr><td>Dasher</td><td>Dasher retention (R30, R90)</td><td>Supply churn / refill cost</td></tr>
+      <tr><td>Dasher</td><td>Time-to-pickup, time-to-deliver</td><td>Operational efficiency</td></tr>
+      <tr><td>Merchant</td><td>Active merchants</td><td>Selection breadth</td></tr>
+      <tr><td>Merchant</td><td>Merchant GMV / orders</td><td>Demand brought to them</td></tr>
+      <tr><td>Merchant</td><td>Order acceptance rate, prep time</td><td>Operational quality</td></tr>
+      <tr><td>Merchant</td><td>Merchant retention</td><td>Whether they stay</td></tr>
+      <tr><td>Marketplace</td><td>Total order volume / GMV</td><td>Overall flywheel health</td></tr>
+      <tr><td>Marketplace</td><td>Take rate (commission as % of GMV)</td><td>Unit economics</td></tr>
+      <tr><td>Marketplace</td><td>Contribution margin per order</td><td>Operational profitability</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ CASES ============================ -->
+
+<section id="cases">
+  <h2>Five canonical cases, fully worked</h2>
+  <p class="lead">Each case shows the prompt, the clarifying questions a strong candidate asks, the framework applied step-by-step, and the tradeoffs. Read these as <em>answer keys</em> after rehearsing the case aloud yourself.</p>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="toggleAll(true)">Expand all</button>
+    <button class="btn" onclick="toggleAll(false)">Collapse all</button>
+  </div>
+
+  <!-- ============ CASE 1: DashPass ============ -->
+  <div class="case" id="case-1">
+    <div class="case-header">
+      <span class="case-num">Case 1</span>
+      <h3 class="case-title">DoorDash launched DashPass. How would you measure whether it's performing well?</h3>
+      <span class="pill pill-meas">measurement</span>
+    </div>
+    <div class="case-prompt">
+      The exact prompt named in the official Round 1 prep PDF. Treat this as the "default" case — the one most likely to show up.
+    </div>
+
+    <details open>
+      <summary>Show full walkthrough</summary>
+      <div class="details-body">
+
+        <div class="case-step">
+          <div class="case-step-title">Step 1 — Clarify</div>
+          <div class="dialogue dialogue-you">
+            <div class="dialogue-speaker">You</div>
+            "A couple of clarifying questions before I dive in. First, when we say 'performing well,' is the audience evaluating the existing program for ongoing investment, or deciding whether to expand DashPass — say, internationally or to new verticals like grocery? Second, what's the time horizon — are we judging short-term subscriber growth or long-term member economics?"
+          </div>
+          <div class="dialogue dialogue-them">
+            <div class="dialogue-speaker">Likely answer</div>
+            "Assume you're presenting to the Growth leadership team to decide on continued investment in the program. You can pick the time horizon."
+          </div>
+          <div class="dialogue dialogue-you">
+            <div class="dialogue-speaker">You</div>
+            "Got it. Then I'll evaluate the program holistically — short-term acquisition, mid-term engagement, and long-term retention. Let me lay out my approach."
+          </div>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 2 — Structure</div>
+          <p>"I'll structure this in four parts. First, I'll define what 'success' means by decomposing it. Second, I'll lay out the metrics I'd track per category. Third, I'll describe the analytical work to net out selection bias and isolate the causal effect. Fourth, I'll close with tradeoffs and recommendations. Sound good?"</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 3 — Define success &amp; metric tree</div>
+          <p>"DashPass is fundamentally a retention and engagement product. So success has three layers:"</p>
+
+          <div class="tree">DashPass success
+  ├── Acquisition health
+  │      ├── Subscriber growth (gross + net)
+  │      ├── Trial → paid conversion
+  │      └── Free-trial offer reach
+  │
+  ├── Engagement / value delivered
+  │      ├── Orders per member per month vs matched non-member
+  │      ├── GMV per member vs matched non-member
+  │      └── Self-reported value (member NPS, "would you keep" survey)
+  │
+  └── Economic contribution
+         ├── Subscription revenue
+         ├── Incremental order contribution margin
+         ├── Cost of free-delivery benefit consumed
+         └── Net member contribution (= sub fee + incremental CM − benefit cost)</div>
+
+          <div class="why">
+            <div class="why-title">Why this tree</div>
+            Each branch addresses a distinct strategic question. Acquisition tells you whether the offer is reaching the market. Engagement tells you whether members find value (without which they churn). Economics tells you whether the program <em>makes money</em> — which is the actual leadership question.
+          </div>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 4 — Hypotheses across the marketplace</div>
+          <p>"Even if all three branches look good in isolation, I'd ask whether the program is hurting the other sides:"</p>
+          <ul>
+            <li><strong>Consumer:</strong> Are non-members worse off because dashers are biased toward DashPass orders (faster ETAs)? Are members getting <em>too</em> low-cost so unit margin per order is unsustainable?</li>
+            <li><strong>Merchant:</strong> DashPass-only merchant promotions (a real DD feature) — are participating merchants seeing GMV lift, or are non-DashPass merchants losing share?</li>
+            <li><strong>Dasher:</strong> DashPass orders are typically smaller (no fee buffer in tip), and the subsidy comes from DD, not the consumer — does this affect dasher earnings per active hour?</li>
+          </ul>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 5 — Data &amp; analysis</div>
+          <p>"For the headline question — does DashPass drive incremental engagement and retention — direct comparison of members vs non-members is biased: members self-select for higher engagement. I'd use one of three methods:"</p>
+
+          <ol>
+            <li><strong>Within-user pre/post.</strong> For each user who became a member, compare their 90 days pre-subscription vs 90 days post. Eliminates user-level selection. Caveat: doesn't separate DashPass effect from broader engagement trends; control with a matched non-converter cohort.</li>
+            <li><strong>Propensity-score matching.</strong> Match members to similar non-members on signup date, geography, prior order frequency, etc. Compare post-match outcomes. Caveat: only adjusts for observable confounders.</li>
+            <li><strong>Randomized free-trial offer.</strong> The cleanest design: randomly offer free trials to a sample, compare full population outcomes (intent-to-treat). Captures both selection effect and treatment effect.</li>
+          </ol>
+
+          <p>"For the economic contribution branch, I'd compute net member contribution per cohort:"</p>
+<pre><code>net_contribution_per_member =
+    monthly_sub_fee
+  + (incremental_orders_per_member × avg_order_CM)
+  − (n_orders × avg_delivery_fee_subsidized)
+  − member_acquisition_cost / expected_lifetime_months</code></pre>
+          <p>"Plotted as a cohort retention × contribution chart, this tells you both how long members stay and what they're worth — the LTV picture."</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 6 — Recommendation &amp; tradeoffs</div>
+          <p><strong>Recommendation framework</strong> (I'd commit only after seeing the data):</p>
+          <ul>
+            <li>If <em>incremental orders</em> ≫ <em>cannibalized fees</em>, expand. If not, the program is a customer-experience tool funded by a P&amp;L hit and decision-makers should know that explicitly.</li>
+            <li>If retention curves are flat or improving for members, lean in. If they bend down at month 6 (the "got my value, cancelling" moment), invest in late-cycle engagement before scaling acquisition.</li>
+          </ul>
+          <p><strong>Tradeoffs to flag:</strong></p>
+          <ul>
+            <li><strong>Cannibalization:</strong> some member orders would have happened anyway at full delivery fee — that fee is now $0. Need to net this against incremental orders.</li>
+            <li><strong>Selection effect on average user metrics:</strong> if marketing measures "DashPass member frequency = 4×," that's not the causal effect, it's mostly selection. Make sure the leadership team isn't credit-stuffing.</li>
+            <li><strong>Cross-side externality:</strong> if dashers prefer non-DashPass orders (better tips), members may face longer ETAs over time — silently degrading the perceived value of the membership.</li>
+          </ul>
+        </div>
+
+        <div class="signal">
+          <div class="signal-title">What an interviewer is grading</div>
+          (a) You named selection bias unprompted. (b) You named the cannibalization tradeoff. (c) You proposed at least one truly causal method (the randomized trial). (d) You connected metrics back to the leadership decision (continued investment).
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ CASE 2: LA delivery drop ============ -->
+  <div class="case" id="case-2">
+    <div class="case-header">
+      <span class="case-num">Case 2</span>
+      <h3 class="case-title">A regional manager in LA reports completed deliveries dropped 8% week-over-week. Investigate.</h3>
+      <span class="pill pill-rca">RCA</span>
+    </div>
+    <div class="case-prompt">
+      The canonical "metric drop" RCA case. Reported in multiple candidate experiences. The manager has a hunch (e.g., supply) — your job is to <em>not</em> jump to conclusions.
+    </div>
+
+    <details>
+      <summary>Show full walkthrough</summary>
+      <div class="details-body">
+
+        <div class="case-step">
+          <div class="case-step-title">Step 1 — Clarify</div>
+          <ol>
+            <li>"Is the metric definition 'completed deliveries' specifically (excluding cancelled/failed), or all attempted orders?"</li>
+            <li>"WoW comparison vs the same week last year — is the drop also seen vs prior years, or only against the immediate prior week?" (Pattern: sudden vs trend)</li>
+            <li>"Is LA the only market affected, or is this part of a broader pattern across the West Coast / nationally?"</li>
+            <li>"Were any product, pricing, algorithm, or operational changes deployed in LA recently?"</li>
+          </ol>
+          <p><strong>Why these matter:</strong> Q1 nails the metric. Q2 distinguishes a true drop from seasonality / day-of-week noise. Q3 isolates whether to investigate LA specifically vs everywhere. Q4 is the highest-yield single question — most "mystery" drops have a known recent cause.</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 2 — Structure</div>
+          <p>"My approach: (a) verify the metric and rule out measurement error, (b) isolate <em>which</em> segment of LA is dropping — by user type, time of day, merchant category, or zone, (c) generate hypotheses on each marketplace side and rank them by evidence, (d) propose the targeted analyses to confirm. Then a recommendation on what to fix."</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 3 — Verify &amp; isolate the drop</div>
+          <p>Before hypothesizing, segment the drop. The 8% is an aggregate number; the cause lives in a sub-segment.</p>
+          <ul>
+            <li><strong>Time:</strong> is it across all hours or concentrated at peak (lunch / dinner)? A peak-only drop suggests supply.</li>
+            <li><strong>Geography within LA:</strong> all zones or specific ones? A zone-specific drop suggests a local merchant / operational issue, not a market-wide one.</li>
+            <li><strong>User type:</strong> new vs returning, DashPass vs not. A new-user drop suggests acquisition / funnel issues; a returning-user drop suggests product / experience issues.</li>
+            <li><strong>Merchant category:</strong> all cuisines or specific (e.g., fast food vs. fine dining)? Concentration in one category suggests a merchant-side issue.</li>
+            <li><strong>Drop type:</strong> fewer <em>orders placed</em> (demand) vs fewer <em>orders completed given placed</em> (cancellation/failure rate). Different problem trees.</li>
+          </ul>
+          <div class="why">
+            <div class="why-title">Why this is the highest-leverage step</div>
+            A 5-minute disaggregation often points directly to the cause. "The drop is entirely in dinner-hour orders in West LA, all merchant categories" → almost certainly a supply / dispatch / dasher-availability issue in that zone at that time. "Drop is across all zones but only for new users" → almost certainly acquisition-funnel.
+          </div>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 4 — Hypotheses (3-sided)</div>
+          <p>Without the segmentation results, here's the prior-ranked hypothesis list:</p>
+          <ol>
+            <li><strong>Supply (dasher) shortage</strong> at peak — pay change, market saturation, alternative gig opportunities. Most common cause of operational drops; high prior.</li>
+            <li><strong>Demand shift</strong> — local event, weather, school break, competitor promo. Look for parallel WoW change in app opens / sessions.</li>
+            <li><strong>Merchant outage</strong> — a high-volume merchant chain (e.g., a regional Chick-fil-A franchise) closed temporarily. Concentrated in one cuisine category if so.</li>
+            <li><strong>Algorithm / product change</strong> — dispatch, ETA prediction, search ranking, fee structure. Highest prior <em>if</em> a deploy went out within the window.</li>
+            <li><strong>Data pipeline issue</strong> — the metric itself may be miscounting (timezone bug, late-arriving events). Always check before doing real work.</li>
+            <li><strong>External</strong> — fire, holiday, strike, regulatory action.</li>
+          </ol>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 5 — Targeted analyses</div>
+          <table>
+            <thead><tr><th>Hypothesis</th><th>Test</th><th>What confirms / refutes</th></tr></thead>
+            <tbody>
+              <tr><td>Supply shortage</td><td>Compare dasher active hours, acceptance rate, and order-to-dasher ratio in LA WoW</td><td>If dasher hours dropped while demand was flat → confirmed</td></tr>
+              <tr><td>Demand shift</td><td>App sessions, search volume, add-to-cart events WoW</td><td>If search/cart held but completions dropped → demand isn't it</td></tr>
+              <tr><td>Merchant outage</td><td>Per-merchant order count WoW, ranked by volume</td><td>If 2–3 merchants account for &gt;50% of the drop → confirmed</td></tr>
+              <tr><td>Algorithm change</td><td>Diff-in-diff: LA vs comparable market that didn't get the deploy</td><td>If only LA dropped after deploy → confirmed</td></tr>
+              <tr><td>Pipeline</td><td>Recompute metric with raw event logs; check timezone, late events</td><td>If metric matches raw → not pipeline</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Order of operations:</strong> always check the cheapest-to-eliminate hypotheses first. Pipeline check is 30 minutes. Merchant outage is one query. Supply diagnosis is a few hours. Algorithm diff-in-diff is a day. Eliminate in cost order.</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 6 — Recommendation &amp; tradeoffs</div>
+          <p>The recommendation depends on which hypothesis pans out, but the <em>structure</em> of the answer is:</p>
+          <ul>
+            <li><strong>If supply:</strong> short-term — peak-time dasher incentives in LA; medium-term — dasher acquisition campaign; long-term — investigate why the change happened (was a payout cut deployed?).</li>
+            <li><strong>If merchant outage:</strong> short-term — temporary surfacing of substitute merchants; medium-term — automated alerting on big-merchant volume drops.</li>
+            <li><strong>If algorithm:</strong> roll back the change; analyze why staging tests didn't catch it.</li>
+          </ul>
+          <p><strong>Tradeoffs:</strong></p>
+          <ul>
+            <li>Dasher incentives <em>fix the immediate ETAs</em> but cost margin and may set a precedent that dashers expect surge pay always.</li>
+            <li>Algorithm rollback fixes the symptom but loses the optimization that motivated the change in the first place. Often the right call is to roll back, then re-run with better safeguards.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ CASE 3: 5% off coupon ============ -->
+  <div class="case" id="case-3">
+    <div class="case-header">
+      <span class="case-num">Case 3</span>
+      <h3 class="case-title">How would you measure the impact of a 5% off delivery fee coupon?</h3>
+      <span class="pill pill-exp">experiment</span>
+    </div>
+    <div class="case-prompt">
+      A canonical experimentation case at DoorDash. The right answer must engage with network effects — that's the entire point.
+    </div>
+
+    <details>
+      <summary>Show full walkthrough</summary>
+      <div class="details-body">
+
+        <div class="case-step">
+          <div class="case-step-title">Step 1 — Clarify</div>
+          <ol>
+            <li>"Is the coupon being given to all consumers, or targeted (e.g., lapsed users for win-back, new users for activation)?"</li>
+            <li>"What's the primary goal — immediate order lift, retention, or testing price elasticity?"</li>
+            <li>"Is the 5% subsidized by DoorDash, by the merchant, or shared?"</li>
+            <li>"One-time use or unlimited during a window?"</li>
+          </ol>
+          <p>For the walkthrough, assume: all consumers, primary goal is to test if reduced fees drive durable retention, DoorDash-funded, valid for one week.</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 2 — Structure</div>
+          <p>"This is fundamentally an experimentation question. I'll structure it as: hypothesis &amp; primary metric → unit of randomization (this is the marketplace-specific part) → power calculation → guardrails → decision rule. Then tradeoffs and rollout."</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 3 — Hypothesis &amp; primary metric</div>
+          <p><strong>Hypothesis:</strong> a 5% delivery-fee discount increases the user's 30-day repeat order rate by ≥2 percentage points (or whatever effect size leadership cares about).</p>
+          <p><strong>Primary metric:</strong> 30-day repeat order rate per consumer (because we care about durable retention, not just the immediate order).</p>
+          <p><strong>Secondary metrics:</strong> orders during the coupon window (immediate lift), 30-day GMV, 30-day contribution margin per consumer.</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 4 — Unit of randomization (the DoorDash-specific question)</div>
+
+          <p>This is where the case shines or dies.</p>
+
+          <p><strong>Naive choice:</strong> randomize <em>users</em> 50/50 to coupon vs no coupon. Problem: in a marketplace, treatment users may consume the same dashers and merchants control users would have used. If the coupon induces an order surge in a region:</p>
+          <ul>
+            <li>Dashers get pulled to treatment users → control users see worse ETAs → control's retention drops <em>not because they didn't get a coupon</em> but because their experience degraded.</li>
+            <li>Measured "lift" is overstated (control got worse).</li>
+          </ul>
+
+          <p><strong>Better:</strong></p>
+          <ul>
+            <li><strong>Geography-level randomization (cluster A/B).</strong> Randomize at the city or region level. Whole regions go treatment or control. Eliminates within-region interference. Cost: power drops because n is now ~20 cities, not millions of users. Need a lot more time / a stronger effect.</li>
+            <li><strong>Switchback within region.</strong> Randomize region × time-window slots. Higher power than pure geo, still eliminates within-slot interference. But: a coupon is consumer-targeted (not algorithmic), and switchback is most natural for marketplace algorithms (dispatch, pricing). For a coupon, harder to apply cleanly.</li>
+            <li><strong>User-level with a network-effect adjustment.</strong> Randomize users, but instrument and measure the spillover via a leave-one-out or saturation design — vary the <em>fraction</em> treated across regions and extrapolate to 100%. Sophisticated but standard at DoorDash.</li>
+          </ul>
+
+          <div class="why">
+            <div class="why-title">Why this matters in the case</div>
+            Mentioning network effects unprompted is the highest-impact signal you can give in this case. DoorDash literally publishes engineering blog posts on switchback testing because user-level A/B is insufficient for marketplace decisions. Saying "I'd default to user-level for power, but I'd want to validate against a saturation design or geo-cluster comparison to estimate spillover" gets you very far.
+          </div>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 5 — Power, guardrails, decision</div>
+          <p><strong>Power:</strong> if 30-day repeat rate baseline is, say, 45%, and we want to detect a 2pp lift to 47% at 80% power and α=0.05, sample size is roughly 10K per arm for user-level. For city-level, you'd need 12+ cities per arm and a longer run window (months) — often impractical for a single experiment.</p>
+          <p><strong>Guardrails (must not regress):</strong> contribution margin per consumer (the coupon is a cost), dasher utilization, merchant fairness. If margin drops by more than X%, the coupon's retention lift isn't worth it.</p>
+          <p><strong>Decision rule:</strong> launch if primary lift is statistically significant <em>and</em> contribution margin guardrail holds <em>and</em> the lift is large enough to justify the subsidy at full rollout.</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 6 — Recommendation &amp; tradeoffs</div>
+          <ul>
+            <li><strong>Tradeoff 1: lift vs cost.</strong> A 5% off coupon subsidized by DoorDash hits gross margin directly. The lift in retention has to compound over multiple orders to pay back. Without a long enough horizon, this looks worse than it is.</li>
+            <li><strong>Tradeoff 2: novelty effects.</strong> Initial uplift from a discount fades. The 30-day window may flatter; revisit at 90 days.</li>
+            <li><strong>Tradeoff 3: behavioral conditioning.</strong> Repeated discounting trains users to wait for promotions. Ceiling is a perma-discounted order frequency.</li>
+            <li><strong>Tradeoff 4: cross-side externality.</strong> If the coupon induces demand &gt; supply, ETAs grow → consumer satisfaction drops. The lift could turn into a wash or worse.</li>
+          </ul>
+          <p><strong>Recommendation:</strong> run a saturation-style geo-cluster experiment with dose variation, primary metric is 30-day retention with margin guardrails, decision rule pre-registered, follow-up at 90 days to test for novelty fade.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ CASE 4: New vertical ============ -->
+  <div class="case" id="case-4">
+    <div class="case-header">
+      <span class="case-num">Case 4</span>
+      <h3 class="case-title">DoorDash launched grocery delivery 6 months ago. Is it working?</h3>
+      <span class="pill pill-meas">measurement</span>
+      <span class="pill pill-launch">launch</span>
+    </div>
+    <div class="case-prompt">
+      "New vertical" cases test whether you can evaluate a launch that's <em>strategically</em> motivated, not just operationally. Direct profitability rarely matters at 6 months — incrementality and platform effects do.
+    </div>
+
+    <details>
+      <summary>Show full walkthrough</summary>
+      <div class="details-body">
+
+        <div class="case-step">
+          <div class="case-step-title">Step 1 — Clarify</div>
+          <ol>
+            <li>"What was the strategic goal at launch — defending against Instacart, increasing order frequency among existing users, or acquiring new users who don't order restaurant food?"</li>
+            <li>"Are we measuring grocery in isolation or asking whether the launch was net-positive for the platform?"</li>
+            <li>"What markets — pilot, full US, international?"</li>
+          </ol>
+          <p>For walkthrough, assume: strategic goal is defending against Instacart and increasing platform engagement; we're evaluating platform-level impact, not grocery P&amp;L in isolation; US pilot in 20 cities.</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 2 — Structure</div>
+          <p>"I'll structure as: (a) what 'working' means for a strategic vertical launch — vs P&amp;L, (b) the metrics I'd track at the platform vs the vertical level, (c) how I'd attribute platform-level impact to the launch, given confounders, (d) tradeoffs and recommendation."</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 3 — What "working" means here</div>
+
+          <p>"Three layers of success, weighted by leadership's stated goal:"</p>
+
+          <div class="tree">Vertical health           Platform impact            Strategic positioning
+  ─ Grocery GMV growth       ─ Total orders / consumer    ─ Share vs Instacart
+  ─ Grocery order completion ─ MAU growth                 ─ DashPass attach
+  ─ Grocery merchant cohort  ─ Cross-vertical adoption    ─ Net new consumers
+  ─ Vertical contribution    ─ Restaurant cannibalization?
+
+                              ↑ THIS is what we care most about</div>
+
+          <p>"For a strategic launch, vertical-level P&amp;L often looks bad in year 1 and that's OK — the question is whether the <em>platform</em> is healthier with grocery than without it."</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 4 — Hypotheses</div>
+          <ul>
+            <li><strong>Positive: cross-vertical adoption.</strong> Restaurant users add grocery to their habit, lifting orders/user. Test: do users who tried grocery have higher 90-day order count than matched non-triers?</li>
+            <li><strong>Positive: net-new acquisition.</strong> Grocery brings in users who don't order restaurant food (different demographics, occasions). Test: of grocery-first users, what fraction migrate to restaurant orders?</li>
+            <li><strong>Negative: cannibalization.</strong> Grocery dollars come from restaurant dollars (same wallet). Test: in pilot vs control markets, did total orders/user go up, or did grocery just shift volume?</li>
+            <li><strong>Negative: dasher capacity strain.</strong> Grocery orders are larger, less batchable, longer-duration. They may starve restaurant orders of dasher capacity at peak.</li>
+            <li><strong>Negative: brand confusion.</strong> "DoorDash" is a restaurant brand; grocery may dilute the proposition.</li>
+          </ul>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 5 — Data &amp; analysis</div>
+          <p>"The hardest analytical question is causal: what's the platform-level effect of the launch? Two approaches:"</p>
+          <ol>
+            <li><strong>Pilot-vs-control DiD.</strong> If launched in 20 cities, compare order/user growth in pilot cities vs comparable non-pilot cities pre-vs-post launch. Captures platform-level lift, nets out broader trends.</li>
+            <li><strong>Synthetic control.</strong> If the 20 cities aren't comparable to non-pilot cities, build a synthetic control as a weighted combo of non-pilot cities matching pilot pre-launch trends. More robust than DiD when treatment isn't random.</li>
+          </ol>
+          <p>"For cannibalization specifically, decompose total orders per pilot-city user into restaurant + grocery, look at whether restaurant alone declined or held steady. Held steady → grocery is incremental. Declined by &gt;50% of grocery growth → strong cannibalization."</p>
+          <p>"For the user-level cross-vertical hypothesis, I'd run a propensity-matched comparison of grocery triers vs non-triers, looking at 90-day total orders. Caveat: triers self-select; this gives an upper bound."</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 6 — Recommendation &amp; tradeoffs</div>
+          <ul>
+            <li><strong>If platform orders/user lifted ≥X% in pilot vs control:</strong> expansion. Even if grocery P&amp;L is negative.</li>
+            <li><strong>If lifted, but mostly cannibalized restaurant:</strong> reconsider — we're trading higher-margin orders for lower-margin ones. Push for grocery commission renegotiation or focus on incremental segments.</li>
+            <li><strong>If no lift:</strong> the launch isn't doing strategic work. Question whether the defensive narrative is worth the operational cost.</li>
+          </ul>
+          <p><strong>Tradeoffs to flag:</strong></p>
+          <ul>
+            <li>Dasher capacity: grocery batch poorly, may degrade restaurant ETAs at peak.</li>
+            <li>Merchant ecosystem: restaurant merchants may resent shelf-share with grocery.</li>
+            <li>Brand: long-term positioning effect is hard to measure in 6 months.</li>
+            <li>Optionality: even modest platform lift may be worth it as an option on a much larger market (groceries are 5–10× restaurant TAM).</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ CASE 5: Phoenix dasher shortage ============ -->
+  <div class="case" id="case-5">
+    <div class="case-header">
+      <span class="case-num">Case 5</span>
+      <h3 class="case-title">In Phoenix, dasher utilization is high but ETAs are climbing. Diagnose and recommend.</h3>
+      <span class="pill pill-rca">RCA</span>
+    </div>
+    <div class="case-prompt">
+      Pure operational case touching all three sides of the marketplace. The framing — high utilization + high ETAs — is meant to nudge you toward a supply shortage but might also be a dispatch / batching change.
+    </div>
+
+    <details>
+      <summary>Show full walkthrough</summary>
+      <div class="details-body">
+
+        <div class="case-step">
+          <div class="case-step-title">Step 1 — Clarify</div>
+          <ol>
+            <li>"How are we defining utilization — % of dasher active time spent on a delivery, or % of offers accepted? Different inferences."</li>
+            <li>"ETAs at order placement (predicted) or actual delivery time? Both could be climbing for different reasons."</li>
+            <li>"Is the change recent (a step) or gradual (a trend)? And is it across all of Phoenix or specific zones / hours?"</li>
+            <li>"Anything change recently — pay structure, dispatch algorithm, batching policy, market expansion?"</li>
+          </ol>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 2 — Structure</div>
+          <p>"My approach: define the metrics precisely; segment when/where the issue is; lay out hypotheses across the three sides; propose targeted analyses; recommend an action with cross-side tradeoffs explicit."</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 3 — Decompose ETA</div>
+          <p>ETA decomposes into:</p>
+          <div class="tree">Total ETA = order_to_dasher_assigned          (dispatch latency, depends on supply)
+          + dasher_assigned_to_pickup       (drive to merchant + wait at merchant)
+          + pickup_to_delivery              (drive to consumer)</div>
+          <p>"This is critical — different parts have different causes:"</p>
+          <ul>
+            <li>Dispatch latency up → supply shortage or worse matching algo.</li>
+            <li>Pickup-to-delivery up → traffic, geography spread, batching of two orders together.</li>
+            <li>Wait-at-merchant up → merchant prep slowing or dasher mis-arrival timing.</li>
+          </ul>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 4 — Hypotheses (3-sided)</div>
+          <ul>
+            <li><strong>Dasher (supply):</strong> too few active dashers vs demand. Pay change, alternative gig (e.g., Uber pay raise locally), summer heat reducing dasher willingness, market mismatch (dashers in wrong zones).</li>
+            <li><strong>Consumer (demand):</strong> a demand spike that supply hasn't caught up to. Promotion, seasonality, school start.</li>
+            <li><strong>Merchant:</strong> longer prep times (kitchen overload during peak), or one big merchant adding wait at pickup.</li>
+            <li><strong>Platform:</strong> a dispatch algo change that batches more aggressively (raises utilization but also delivery time), or an ETA-prediction model that's been overconfident, making "actual − predicted" climb even if absolute time is flat.</li>
+            <li><strong>External:</strong> heat (Phoenix summer), road closures, large events.</li>
+          </ul>
+          <p>The framing — high utilization <em>and</em> high ETAs — is internally interesting:</p>
+          <ul>
+            <li>Pure supply shortage would also raise utilization (fewer dashers each doing more) and raise ETAs (long dispatch latency). Consistent.</li>
+            <li>Aggressive batching also raises utilization (each dasher carries 2 orders) and raises per-order ETA (sequential drops). Also consistent.</li>
+          </ul>
+          <p>So the headline tells us it's <em>not</em> a demand-only or merchant-only issue. The fork is: supply-side or batching-side?</p>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 5 — Targeted analysis</div>
+          <ul>
+            <li>Decompose ETA. If dispatch latency is the dominant rising component → supply shortage. If pickup-to-delivery is rising more → batching.</li>
+            <li>Look at batching rate (% of dispatches that are batched) over time. If it stepped up recently → algorithm change is the cause.</li>
+            <li>Compare dasher active hours / orders-per-active-hour over the same window. Dropping hours per dasher with stable order volume → supply problem.</li>
+            <li>Hour-of-day cuts: peak only or 24/7?</li>
+          </ul>
+        </div>
+
+        <div class="case-step">
+          <div class="case-step-title">Step 6 — Recommendation &amp; tradeoffs</div>
+          <p>By scenario:</p>
+          <ul>
+            <li><strong>If supply:</strong> short-term — peak-time dasher pay incentives in affected zones; medium-term — dasher acquisition campaign; revisit pay structure if a recent change is to blame.</li>
+            <li><strong>If batching:</strong> reduce batching aggressiveness, accepting lower per-dasher utilization in exchange for shorter ETAs. Test as a switchback experiment in Phoenix.</li>
+          </ul>
+          <p><strong>Tradeoffs to surface:</strong></p>
+          <ul>
+            <li><strong>Dasher pay incentives</strong> fix consumer ETAs but cost margin and create expectation effects (dashers may now wait for surge before logging in). Phase out carefully.</li>
+            <li><strong>De-batching</strong> raises consumer satisfaction but lowers dasher earnings/hour (each delivery is now standalone; dasher does fewer deliveries per active hour). May exacerbate dasher attrition — circular problem.</li>
+            <li><strong>Dispatching the same number of orders to fewer dashers</strong> (status quo) — utilization stays high but ETAs erode trust; long-term consumer churn in Phoenix.</li>
+          </ul>
+          <p><strong>Recommendation:</strong> first-week diagnosis to identify which fork; pre-register a fix experiment as switchback within Phoenix; primary metric = consumer ETA, secondary = dasher earnings/hour, guardrail = order completion rate. Phased rollout pending result.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+</section>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+
+<section id="cheatsheet">
+  <h2>Day-of cheat sheet</h2>
+  <p class="lead">Re-read this morning-of. Twelve things that, internalized, will get you through the case round.</p>
+
+  <ol>
+    <li><strong>The first 90 seconds are gold.</strong> "Before I dive in, let me ask a couple of clarifying questions, then I'll lay out my structure." Always.</li>
+    <li><strong>Ask 2–3 clarifying questions, not 6.</strong> Pick the ones that change your approach. State assumptions on the rest.</li>
+    <li><strong>Announce a structure before solving.</strong> 4 named steps, in order. Ask for buy-in.</li>
+    <li><strong>Define the metric before hypothesizing.</strong> "Success" must be operationalized.</li>
+    <li><strong>Decompose with a tree, not a list.</strong> Multiplicative or additive. Show MECE thinking.</li>
+    <li><strong>Always check all 3 sides.</strong> Every action affects consumers, dashers, and merchants. Name how.</li>
+    <li><strong>Generate ≥3 hypotheses, then prioritize.</strong> Rank by magnitude, recency, ease of testing.</li>
+    <li><strong>Name causal threats unprompted.</strong> Selection bias, network effects, novelty effects, cannibalization.</li>
+    <li><strong>For experiments, the unit of randomization is the question.</strong> Network effects → switchback or geo-cluster.</li>
+    <li><strong>Connect every metric to a business decision.</strong> "I'd track X <em>because</em> it tells leadership Y."</li>
+    <li><strong>Tradeoffs aren't optional.</strong> Recommend something, then say what could break.</li>
+    <li><strong>Signpost. Pause. Check in.</strong> "Before I move to step 4, do you want me to go deeper on this?"</li>
+  </ol>
+
+  <h3>The DoorDash phrases worth memorizing</h3>
+  <ul>
+    <li>"Three-sided marketplace" — consumers, dashers, merchants.</li>
+    <li>"Network effects" — treatment on user A affects user B.</li>
+    <li>"Switchback testing" — randomize region × time-window slots.</li>
+    <li>"Selection bias" — DashPass members aren't a random sample.</li>
+    <li>"Cannibalization" — new product steals from old.</li>
+    <li>"Cross-side externality" — fixing consumers may break dashers.</li>
+    <li>"MAU" — north star for the Growth team. Decomposes into new + retained + resurrected.</li>
+    <li>"Contribution margin per order" — the operational profitability metric.</li>
+  </ul>
+
+  <h3>Final reminders</h3>
+  <ul>
+    <li><strong>Communicate, don't compute.</strong> The interviewer is grading clarity over cleverness.</li>
+    <li><strong>It's a conversation.</strong> Pause every 2–3 minutes. Ask if they want you to dive deeper or move on.</li>
+    <li><strong>You don't need a "right" answer.</strong> The prep kit literally says so. Show structured thinking and you're 80% there.</li>
+    <li><strong>Have fun.</strong> The prep kit also says this. The interviewer wants to want to work with you.</li>
+  </ul>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">If you remember only one thing</div>
+    <p><strong>Frame, then solve.</strong> The first 5 minutes (clarify + structure + define) determine the next 25. Spend them well.</p>
+  </div>
+</section>
+
+<div class="footer">DoorDash Case Prep · single-file static · works offline · iPad-friendly</div>
+
+</main>
+</div>
+
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    try { localStorage.setItem('dd-theme', t); } catch(e) {}
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+  try {
+    const saved = localStorage.getItem('dd-theme');
+    if (saved) applyTheme(saved);
+  } catch(e) {}
+
+  function toggleAll(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+
+  const tocLinks = document.querySelectorAll('.toc a');
+  const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScroll() {
+    let cur = sections[0];
+    for (const s of sections) {
+      const r = s.getBoundingClientRect();
+      if (r.top - 100 <= 0) cur = s;
+    }
+    if (!cur) return;
+    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
