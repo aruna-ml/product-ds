@@ -17,6 +17,7 @@
     --accent-soft: #5a2422;
     --teal: #4db6ac;
     --teal-soft: #1d3935;
+    --error: #ef5350;
   }
   :root[data-theme="light"] {
     --bg: #faf7f2;
@@ -30,6 +31,7 @@
     --accent-soft: #fde4e2;
     --teal: #00796b;
     --teal-soft: #d4ede9;
+    --error: #c83b32;
   }
 
   * { box-sizing: border-box; }
@@ -56,6 +58,7 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
   .brand-dot { width: 10px; height: 10px; background: var(--accent); border-radius: 2px; }
   .brand-sub { color: var(--text-dim); font-weight: 400; font-size: 14px; }
+  .controls { display: flex; gap: 8px; }
   .btn {
     background: var(--bg-elev-2); color: var(--text);
     border: 1px solid var(--border);
@@ -63,7 +66,53 @@
     font-size: 14px; cursor: pointer; font-family: inherit;
   }
 
-  .wrap { max-width: 880px; margin: 0 auto; padding: 50px 24px 80px; flex: 1; }
+  /* ====== LOCK SCREEN ====== */
+  .lock-screen {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 24px;
+  }
+  .lock-card {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 12px; padding: 36px 32px;
+    max-width: 380px; width: 100%;
+    text-align: center;
+  }
+  .lock-icon { font-size: 32px; margin-bottom: 8px; color: var(--text-dim); }
+  .lock-title { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  .lock-sub { color: var(--text-dim); font-size: 15px; margin: 0 0 22px; }
+  .lock-form { display: flex; flex-direction: column; gap: 10px; }
+  .lock-input {
+    background: var(--bg-elev-2); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 14px; border-radius: 6px;
+    font-size: 16px; font-family: inherit;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  .lock-input:focus { outline: none; border-color: var(--accent); }
+  .lock-input.error { border-color: var(--error); animation: shake 0.3s; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .lock-submit {
+    background: var(--accent); color: white;
+    border: none; padding: 12px;
+    border-radius: 6px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .lock-submit:hover { opacity: 0.9; }
+  .lock-error { color: var(--error); font-size: 14px; min-height: 20px; margin-top: 4px; }
+
+  /* ====== CONTENT (hidden until unlocked) ====== */
+  .content { display: none; flex: 1; }
+  body.unlocked .content { display: block; }
+  body.unlocked .lock-screen { display: none; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 50px 24px 80px; }
 
   h1 { font-size: 36px; margin: 0 0 10px; line-height: 1.15; }
   .lead { color: var(--text-dim); font-size: 19px; margin: 0 0 36px; max-width: 60ch; }
@@ -107,6 +156,18 @@
   }
   .quick strong { color: var(--teal); }
 
+  .lock-controls {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: center;
+  }
+  .lock-out-btn {
+    background: none; border: none; color: var(--text-faint);
+    font-size: 13px; cursor: pointer; font-family: inherit;
+    text-decoration: underline; padding: 4px 8px;
+  }
+  .lock-out-btn:hover { color: var(--text-dim); }
+
   footer {
     color: var(--text-faint); font-size: 13px; text-align: center;
     padding: 20px; border-top: 1px solid var(--border);
@@ -121,9 +182,34 @@
     <span>DoorDash Round 1 Prep</span>
     <span class="brand-sub">Consumer Growth · Lead DS</span>
   </div>
-  <button class="btn" id="themeBtn" onclick="toggleTheme()">Light</button>
+  <div class="controls">
+    <button class="btn" id="themeBtn" onclick="toggleTheme()">Light</button>
+  </div>
 </header>
 
+<!-- ====== LOCK SCREEN ====== -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon">&#x1F512;</div>
+    <h2 class="lock-title">Restricted</h2>
+    <p class="lock-sub">Enter the access password to view the prep kit.</p>
+    <form class="lock-form" onsubmit="checkPassword(event)" autocomplete="off">
+      <input
+        type="password"
+        id="pwInput"
+        class="lock-input"
+        placeholder="Password"
+        autocomplete="current-password"
+        autofocus
+      />
+      <button type="submit" class="lock-submit">Unlock</button>
+      <div class="lock-error" id="lockError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ====== UNLOCKED CONTENT ====== -->
+<div class="content">
 <div class="wrap">
 
 <h1>Round 1 prep, two parts.</h1>
@@ -131,18 +217,18 @@
 
 <div class="cards">
 
-  <a class="card" href="sql-prep.html">
-    <span class="card-tag card-tag-sql">SQL · 30 min · 4 questions</span>
-    <h2>SQL Prep Kit →</h2>
+  <a class="card" href="sql-prep-em3ymgvt08.html">
+    <span class="card-tag card-tag-sql">SQL &middot; 30 min &middot; 4 questions</span>
+    <h2>SQL Prep Kit &rarr;</h2>
     <p>Concept refresher (windows, CTEs, date math, joins) + 15 DoorDash-flavored problems with hidden solutions, pattern annotations, and a timed mock set.</p>
-    <span class="card-meta">~30–40 minute read · drilling time scales with you</span>
+    <span class="card-meta">~30&ndash;40 minute read &middot; drilling time scales with you</span>
   </a>
 
-  <a class="card" href="case-prep.html">
-    <span class="card-tag card-tag-case">Case · 30 min · 1-on-1</span>
-    <h2>Case Study Kit →</h2>
+  <a class="card" href="case-prep-owshg5sef2.html">
+    <span class="card-tag card-tag-case">Case &middot; 30 min &middot; 1-on-1</span>
+    <h2>Case Study Kit &rarr;</h2>
     <p>Logically-built 6-step framework with WHY annotations, DoorDash domain primer (3-sided marketplace, MAU tree, DashPass, switchback), and 5 fully-worked canonical cases.</p>
-    <span class="card-meta">~45 minute read · case reps add 25 min each</span>
+    <span class="card-meta">~45 minute read &middot; case reps add 25 min each</span>
   </a>
 
 </div>
@@ -154,23 +240,34 @@
 <div class="study-plan">
   <h2>Suggested 8-day, 20-hour study plan</h2>
   <ul>
-    <li><strong>Weekend day 1 (4h):</strong> SQL — read intro &amp; concept refresher, work problems 1–8 untimed.</li>
-    <li><strong>Weekday block 1 (1.5h):</strong> Case — read framework + DD domain primer.</li>
-    <li><strong>Weekday block 2 (1.5h):</strong> Case 1 (DashPass) and Case 2 (LA RCA) — read, then re-rehearse aloud without looking.</li>
+    <li><strong>Weekend day 1 (4h):</strong> SQL &mdash; read intro &amp; concept refresher, work problems 1&ndash;8 untimed.</li>
+    <li><strong>Weekday block 1 (1.5h):</strong> Case &mdash; read framework + DD domain primer.</li>
+    <li><strong>Weekday block 2 (1.5h):</strong> Case 1 (DashPass) and Case 2 (LA RCA) &mdash; read, then re-rehearse aloud without looking.</li>
     <li><strong>Weekday block 3 (1.5h):</strong> Case 3 (5%-off coupon) and skim DD engineering blog on switchback.</li>
-    <li><strong>Weekend day 2 (4h):</strong> SQL — work problems 9–15, then run timed mock set 1.</li>
-    <li><strong>Weekday block 4 (1.5h):</strong> Case 4 (grocery launch) and Case 5 (Phoenix) — read + re-rehearse.</li>
+    <li><strong>Weekend day 2 (4h):</strong> SQL &mdash; work problems 9&ndash;15, then run timed mock set 1.</li>
+    <li><strong>Weekday block 4 (1.5h):</strong> Case 4 (grocery launch) and Case 5 (Phoenix) &mdash; read + re-rehearse.</li>
     <li><strong>Weekday block 5 (1.5h):</strong> Re-do whichever 2 cases felt weakest, no notes, full 30-min run-through aloud.</li>
     <li><strong>Weekend day 3 (4h):</strong> SQL timed mock set 2 (4 in 30, closed-book). Then re-read both cheat sheets. Light read of DD engineering blog.</li>
     <li><strong>Day-of (light):</strong> Re-read the two cheat sheets only. Sleep early.</li>
   </ul>
 </div>
 
+<div class="lock-controls">
+  <button class="lock-out-btn" onclick="logout()">Lock again on this device</button>
 </div>
 
-<footer>Static · single-file kits · works offline · push to GitHub for sync</footer>
+</div>
+
+</div>
+
+<footer>Static &middot; single-file kits &middot; works offline &middot; password-gated</footer>
 
 <script>
+  // ===== Expected password hash (SHA-256 of the access password) =====
+  const EXPECTED_HASH = 'ac12be25f84cb12a9fc381dd400d9b1b2beac90ec1758da8375e85f7697456e0';
+  const STORAGE_KEY = 'dd-prep-unlock';
+
+  // ===== Theme =====
   const themeBtn = document.getElementById('themeBtn');
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
@@ -185,6 +282,57 @@
     const saved = localStorage.getItem('dd-theme');
     if (saved) applyTheme(saved);
   } catch(e) {}
+
+  // ===== SHA-256 in browser via Web Crypto =====
+  async function sha256(str) {
+    const buf = new TextEncoder().encode(str);
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hash))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  // ===== Unlock state =====
+  function unlock() {
+    document.body.classList.add('unlocked');
+  }
+
+  function logout() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    document.body.classList.remove('unlocked');
+    const input = document.getElementById('pwInput');
+    if (input) { input.value = ''; input.focus(); }
+  }
+
+  async function checkPassword(ev) {
+    ev.preventDefault();
+    const input = document.getElementById('pwInput');
+    const errEl = document.getElementById('lockError');
+    const val = input.value;
+    if (!val) return;
+    const hash = await sha256(val);
+    if (hash === EXPECTED_HASH) {
+      try { localStorage.setItem(STORAGE_KEY, hash); } catch(e) {}
+      errEl.textContent = '';
+      input.classList.remove('error');
+      unlock();
+    } else {
+      errEl.textContent = 'Incorrect password.';
+      input.classList.add('error');
+      input.value = '';
+      setTimeout(() => input.classList.remove('error'), 400);
+      input.focus();
+    }
+  }
+
+  // ===== On load: check stored hash and auto-unlock =====
+  (function init() {
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === EXPECTED_HASH) {
+        unlock();
+      }
+    } catch(e) {}
+  })();
 </script>
 
 </body>

@@ -4,15 +4,19 @@ Self-contained interview prep for the DoorDash Data Scientist (Consumer Growth, 
 
 ## Contents
 
-- **`index.html`** — landing page linking to both kits
-- **`sql-prep.html`** — 30-min CodePair prep: concept refresher (windows, CTEs, date math, joins), 15 DoorDash-flavored problems with hidden solutions and pattern annotations, timed mock set, one-page cheat sheet
-- **`case-prep.html`** — 30-min case study prep: logically-built 6-step framework with WHY annotations at each step, DoorDash domain primer (3-sided marketplace, MAU tree, DashPass economics, switchback experiments), 5 canonical cases worked end-to-end, day-of cheat sheet
+- **`index.html`** — password-gated landing page linking to both kits
+- **`sql-prep-em3ymgvt08.html`** — 30-min CodePair prep: concept refresher (windows, CTEs, date math, joins), 15 DoorDash-flavored problems with hidden solutions and pattern annotations, timed mock set, one-page cheat sheet
+- **`case-prep-owshg5sef2.html`** — 30-min case study prep: logically-built 6-step framework with WHY annotations at each step, DoorDash domain primer (3-sided marketplace, MAU tree, DashPass economics, switchback experiments), 5 canonical cases worked end-to-end, day-of cheat sheet
 - **`Doordash Prep Kit - Round 1.pdf`** — the official DoorDash prep PDF (source of truth on round structure)
 - **`Consumer Growth Lead DS.pdf`** — the role JD
 
+## Access (semi-private)
+
+The landing page is gated by a static password (SHA-256 hashed in the JS). Once entered correctly, the unlock state is stored in localStorage on the device — you only enter it once per device. The two kit files have random 10-character suffixes so the URLs aren't guessable. Anyone who can View Source on `index.html` can extract the password hash and the kit URLs, so this is a casual barrier (suitable for sharing with mock-interview partners), not a real auth boundary. For real auth, use Cloudflare Pages + Cloudflare Access.
+
 ## Quick start
 
-Open `index.html` in any browser. Each kit is a single self-contained HTML file — no build step, no dependencies, no internet needed once loaded. Works on iPad, phone, laptop. Dark/light toggle in the header; preference is remembered per device.
+Open `index.html` in any browser. Enter the password on the lock screen. Once unlocked, the two kits are linked from the landing page. Each kit is a single self-contained HTML file — no build step, no dependencies, no internet needed once loaded. Works on iPad, phone, laptop. Dark/light toggle in the header; preference is remembered per device.
 
 For iPad: open in Safari → Share → **Add to Home Screen** for a one-tap launcher.
 
